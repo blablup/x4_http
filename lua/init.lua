@@ -1,36 +1,42 @@
 local function initLibs()
   package.path = package.path ..
       ";extensions/djfhe_http/lua/?.lua";
+
+  -- Native libraries: .dll on Windows, .so on the native Linux build.
+  -- package.config's first character is the directory separator ('\\' on Windows).
+  local isWindows = package.config:sub(1, 1) == "\\"
+  local libExt = isWindows and "dll" or "so"
+
   -- the load order is important for luasec
   local libs = {
     {
       name = "luasocket.socket.core",
-      path = "extensions/djfhe_http/lua/luasocket/core.dll",
+      path = "extensions/djfhe_http/lua/luasocket/core." .. libExt,
       func = "luaopen_socket_core",
     },
     {
       name = "luasocket.mime.core",
-      path = "extensions/djfhe_http/lua/luasocket/mime.dll",
+      path = "extensions/djfhe_http/lua/luasocket/mime." .. libExt,
       func = "luaopen_mime_core",
     },
     {
       name = "luasec.core",
-      path = "extensions/djfhe_http/lua/luasec/ssl.dll",
+      path = "extensions/djfhe_http/lua/luasec/ssl." .. libExt,
       func = "luaopen_ssl_core",
     },
     {
       name = "luasec.context",
-      path = "extensions/djfhe_http/lua/luasec/ssl.dll",
+      path = "extensions/djfhe_http/lua/luasec/ssl." .. libExt,
       func = "luaopen_ssl_context",
     },
     {
       name = "luasec.x509",
-      path = "extensions/djfhe_http/lua/luasec/ssl.dll",
+      path = "extensions/djfhe_http/lua/luasec/ssl." .. libExt,
       func = "luaopen_ssl_x509",
     },
     {
       name = "luasec.config",
-      path = "extensions/djfhe_http/lua/luasec/ssl.dll",
+      path = "extensions/djfhe_http/lua/luasec/ssl." .. libExt,
       func = "luaopen_ssl_config",
     },
   }

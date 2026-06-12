@@ -6,7 +6,9 @@ This is a simple http/https client library for the Game X4 Foundation utilizing 
 Since these libraries are synchronous, this library provides a non-blocking callback based interface to make simple http requests.
 Open requests will be polled every 50ms checking for new content and callback gets called as soon as the request finishes.
 
-Protected UI needs to be disabled, since external .dll files (for luasocket and luasec) are loaded.
+Protected UI needs to be disabled, since external native libraries (for luasocket and luasec) are loaded.
+
+Works on Windows (.dll) and on the native Linux build of X4 (.so). OpenSSL is statically linked into the Linux libraries (the Steam Linux Runtime does not provide libssl); rebuild them with `./build-linux.sh` if needed.
 
 Guides & Doc how to compile these for X4's lua lib yourself will follow as soon as i have some free time again.
 
